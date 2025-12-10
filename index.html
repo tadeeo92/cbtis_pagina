@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBTIS 258 - Sitio Oficial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --cbtis-red: #7f1d1d;
+            --cbtis-gold: #fbbf24;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link.active {
+            border-bottom: 2px solid var(--cbtis-gold);
+            color: white;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <header class="bg-red-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('inicio')">
+                    <div class="bg-white p-2 rounded-full text-red-900">
+                        <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-wider">CBTIS 258</h1>
+                        <p class="text-xs text-gray-300 hidden md:block">Centro de Bachillerato Tecnológico Industrial y de Servicios No. 258</p>
+                    </div>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+
+                <nav class="hidden md:flex space-x-4 text-sm uppercase tracking-wide">
+                    <button onclick="navigateTo('inicio')" class="nav-link hover:text-yellow-400 transition">Inicio</button>
+                    <button onclick="navigateTo('nosotros')" class="nav-link hover:text-yellow-400 transition">Nosotros</button>
+                    <button onclick="navigateTo('oferta')" class="nav-link hover:text-yellow-400 transition">Oferta</button>
+                    <button onclick="navigateTo('servicios')" class="nav-link hover:text-yellow-400 transition">Servicios</button>
+                    <button onclick="navigateTo('alumnos')" class="nav-link hover:text-yellow-400 transition">Alumnos</button>
+                    <button onclick="navigateTo('vinculacion')" class="nav-link hover:text-yellow-400 transition">Vinculación</button>
+                    <button onclick="navigateTo('contacto')" class="nav-link hover:text-yellow-400 transition">Contacto</button>
+                </nav>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-red-800">
+                <div class="flex flex-col space-y-2 mt-2">
+                    <button onclick="navigateTo('inicio')" class="text-left px-2 py-1 hover:bg-red-800 rounded">Inicio</button>
+                    <button onclick="navigateTo('nosotros')" class="text-left px-2 py-1 hover:bg-red-800 rounded">Nosotros</button>
+                    <button onclick="navigateTo('oferta')" class="text-left px-2 py-1 hover:bg-red-800 rounded">Oferta Educativa</button>
+                    <button onclick="navigateTo('servicios')" class="text-left px-2 py-1 hover:bg-red-800 rounded">Servicios Escolares</button>
+                    <button onclick="navigateTo('alumnos')" class="text-left px-2 py-1 hover:bg-red-800 rounded">Alumnos</button>
+                    <button onclick="navigateTo('vinculacion')" class="text-left px-2 py-1 hover:bg-red-800 rounded">Vinculación</button>
+                    <button onclick="navigateTo('contacto')" class="text-left px-2 py-1 hover:bg-red-800 rounded">Contacto</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8">
+
+        <section id="inicio" class="page-section active">
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl mb-8 relative h-64 md:h-96 flex items-center justify-center text-center">
+                
+                <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80" alt="Fachada CBTIS 258" class="absolute w-full h-full object-cover opacity-50">
+                
+                <div class="relative z-10 p-6 text-white max-w-3xl">
+                    <h2 class="hero-title text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg">CBTIS 258</h2>
+                    <h3 class="text-xl md:text-2xl font-semibold mb-2 text-yellow-400 drop-shadow-md">"Mariano Escobedo"</h3>
+                    <p class="text-lg md:text-xl mb-6 drop-shadow-md">Formando líderes técnicos en Escobedo, Nuevo León</p>
+                    <button onclick="navigateTo('oferta')" class="bg-red-700 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full transition shadow-lg border-2 border-red-800">Conoce nuestras 8 especialidades</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow border-l-4 border-yellow-500">
+                    <h3 class="text-xl font-bold text-red-900 mb-4 flex items-center"><i data-lucide="bell" class="mr-2"></i> Avisos Importantes</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="pb-2 border-b">📅 <strong>Entrega de boletas del 3er Parcial:</strong> 12 de Enero.</li>
+                        <li class="pb-2 border-b">⚠️ <strong>Suspensión de labores:</strong> 19 de Diciembre.</li>
+                        <li>📢 Inicio del proceso de Pre-inscripciones: Febrero 2025.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow md:col-span-2">
+                    <h3 class="text-xl font-bold text-red-900 mb-4 flex items-center"><i data-lucide="newspaper" class="mr-2"></i> Noticias Recientes</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex flex-col cursor-pointer hover:opacity-80 transition" onclick="navigateTo('noticias')">
+                            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="rounded h-32 object-cover mb-2" alt="Danza Folclórica">
+                            <h4 class="font-bold text-sm text-red-800">¡Orgullo Estatal! Ganadores del ENAC</h4>
+                            <p class="text-xs text-gray-600">Alumnos de danza triunfan en el Encuentro Nacional de Arte y Cultura...</p>
+                        </div>
+                        <div class="flex flex-col cursor-pointer hover:opacity-80 transition" onclick="navigateTo('noticias')">
+                            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="rounded h-32 object-cover mb-2" alt="Prototipos">
+                            <h4 class="font-bold text-sm text-red-800">Concurso de Prototipos 2024</h4>
+                            <p class="text-xs text-gray-600">Proyectos innovadores de emprendimiento en 5to semestre...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="page-section">
+            <h2 class="text-3xl font-bold text-red-900 mb-6 border-b-2 border-red-200 pb-2">Sobre CBTIS 258</h2>
+            
+            <div class="bg-white p-8 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-bold mb-4">Nuestro Plantel</h3>
+                <p class="text-gray-700 mb-4 text-justify">
+                    Ubicados en Plinio Ordoñez, Escobedo, el CBTIS 258 se ha consolidado como una de las mejores opciones de educación media superior tecnológica en Nuevo León. Nos dedicamos a formar técnicos competentes, capaces de enfrentar los retos de la industria moderna.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow border-t-4 border-red-700">
+                    <h3 class="text-xl font-bold mb-3 text-center">Misión</h3>
+                    <p class="text-sm text-gray-600 text-center">Formar personas con conocimientos tecnológicos en las áreas industrial, comercial y de servicios, a través de la preparación de bachilleres técnicos y técnicos profesionales, con el fin de contribuir al desarrollo sustentable del país.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow border-t-4 border-red-700">
+                    <h3 class="text-xl font-bold mb-3 text-center">Visión</h3>
+                    <p class="text-sm text-gray-600 text-center">Ser una institución de educación media superior tecnológica de calidad, con prestigio nacional e internacional, vinculada con el sector productivo y la sociedad, por la excelencia de sus servicios.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow border-t-4 border-red-700">
+                    <h3 class="text-xl font-bold mb-3 text-center">Valores</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-600">
+                        <li>Liderazgo</li>
+                        <li>Respeto</li>
+                        <li>Responsabilidad</li>
+                        <li>Colaboración</li>
+                        <li>Compromiso con la sociedad</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="oferta" class="page-section">
+            <h2 class="text-3xl font-bold text-red-900 mb-6 border-b-2 border-red-200 pb-2">Oferta Educativa</h2>
+            <p class="mb-6 text-gray-700">Contamos con una amplia oferta de carreras técnicas acorde a las necesidades industriales de Nuevo León.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded shadow hover:shadow-xl transition p-4 border-t-4 border-blue-600">
+                    <div class="h-10 w-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Programación</h3>
+                    <p class="text-xs text-gray-600">Desarrollo de software, apps móviles y sistemas web.</p>
+                </div>
+
+                <div class="bg-white rounded shadow hover:shadow-xl transition p-4 border-t-4 border-gray-600">
+                    <div class="h-10 w-10 bg-gray-100 text-gray-600 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="settings" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Mecánica Industrial</h3>
+                    <p class="text-xs text-gray-600">Mantenimiento y operación de maquinaria, tornos y fresadoras.</p>
+                </div>
+
+                <div class="bg-white rounded shadow hover:shadow-xl transition p-4 border-t-4 border-purple-600">
+                    <div class="h-10 w-10 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Inteligencia Artificial</h3>
+                    <p class="text-xs text-gray-600">NUEVA: Desarrollo de algoritmos, machine learning y ciencia de datos.</p>
+                </div>
+
+                <div class="bg-white rounded shadow hover:shadow-xl transition p-4 border-t-4 border-green-600">
+                    <div class="h-10 w-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Ciberseguridad</h3>
+                    <p class="text-xs text-gray-600">Protección de redes, datos y sistemas informáticos.</p>
+                </div>
+
+                <div class="bg-white rounded shadow hover:shadow-xl transition p-4 border-t-4 border-emerald-600">
+                    <div class="h-10 w-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="calculator" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Contabilidad</h3>
+                    <p class="text-xs text-gray-600">Gestión financiera, fiscal y auditoría de empresas.</p>
+                </div>
+
+                <div class="bg-white rounded shadow hover:shadow-xl transition p-4 border-t-4 border-orange-600">
+                    <div class="h-10 w-10 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Logística</h3>
+                    <p class="text-xs text-gray-600">Cadena de suministro, almacenes, importación y exportación.</p>
+                </div>
+
+                <div class="bg-white rounded shadow hover:shadow-xl transition p-4 border-t-4 border-yellow-600">
+                    <div class="h-10 w-10 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="utensils" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Alimentos y Bebidas</h3>
+                    <p class="text-xs text-gray-600">Gastronomía, preparación de bebidas y servicio al comensal.</p>
+                </div>
+
+                <div class="bg-white rounded shadow hover:shadow-xl transition p-4 border-t-4 border-indigo-600">
+                    <div class="h-10 w-10 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="hotel" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Servicios de Hospedaje</h3>
+                    <p class="text-xs text-gray-600">Administración hotelera, recepción y turismo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="page-section">
+            <h2 class="text-3xl font-bold text-red-900 mb-6 border-b-2 border-red-200 pb-2">Servicios Escolares</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+                    <h4 class="text-lg font-bold text-gray-800 mb-2 border-b pb-2">📝 Inscripción y Reinscripción</h4>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><strong>Requisitos:</strong> Boleta anterior, pago de aportación, fotografías recientes.</li>
+                        <li><strong>Procedimiento:</strong> Acudir a ventanilla en fechas publicadas.</li>
+                        <li><strong>Consideraciones:</strong> No tener más de 3 materias reprobadas.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+                    <h4 class="text-lg font-bold text-gray-800 mb-2 border-b pb-2">🎓 Becas Benito Juárez</h4>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><strong>Requisitos:</strong> Estar inscrito en el semestre actual.</li>
+                        <li><strong>Procedimiento:</strong> El plantel realiza el censo, verificar en oficina de Becas.</li>
+                        <li><strong>Consideraciones:</strong> Mantener datos actualizados en el sistema.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+                    <h4 class="text-lg font-bold text-gray-800 mb-2 border-b pb-2">📄 Constancias de Estudio</h4>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><strong>Requisitos:</strong> Recibo de pago y número de control.</li>
+                        <li><strong>Procedimiento:</strong> Solicitar en ventanilla de 8:00 a 14:00 hrs.</li>
+                        <li><strong>Tiempo de entrega:</strong> 2 días hábiles.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+                    <h4 class="text-lg font-bold text-gray-800 mb-2 border-b pb-2">📜 Certificado Parcial/Total</h4>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><strong>Requisitos:</strong> Kardex completo, 6 fotos ovaladas, pago de derechos.</li>
+                        <li><strong>Procedimiento:</strong> Entregar documentación en Control Escolar.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="alumnos" class="page-section">
+            <h2 class="text-3xl font-bold text-red-900 mb-6 border-b-2 border-red-200 pb-2">Sección de Alumnos</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded shadow">
+                        <h3 class="text-xl font-bold mb-4 flex items-center"><i data-lucide="calendar" class="mr-2 text-red-700"></i> Calendario Escolar</h3>
+                        <p class="text-sm text-gray-600 mb-4">Fechas importantes para el cierre del semestre.</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full text-sm">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="px-4 py-2 text-left">Fecha</th>
+                                        <th class="px-4 py-2 text-left">Actividad</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="px-4 py-2 font-bold text-red-700">19 Dic</td>
+                                        <td class="px-4 py-2">Suspensión de Labores</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="px-4 py-2 font-bold">12 Ene</td>
+                                        <td class="px-4 py-2">Entrega de Boletas 3er Parcial</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="px-4 py-2 font-bold">Feb 2025</td>
+                                        <td class="px-4 py-2">Inicio de Semestre</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-yellow-50 p-6 rounded border border-yellow-200">
+                        <h3 class="font-bold text-yellow-800 mb-2">Información Académica</h3>
+                        <p class="text-sm text-gray-700 mb-2">Consulta tus calificaciones y asistencias en la plataforma oficial.</p>
+                        <a href="https://www.edumediamanager.com/calificaciones/CBTIS-258" target="_blank" class="block w-full text-center bg-yellow-500 hover:bg-yellow-600 text-white py-2 rounded text-sm font-bold transition">
+                            Acceder a Edumedia Manager
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vinculacion" class="page-section">
+            <h2 class="text-3xl font-bold text-red-900 mb-6 border-b-2 border-red-200 pb-2">Vinculación</h2>
+            <p class="mb-6 text-gray-700">Conectamos a nuestros estudiantes de CBTIS 258 con las mejores empresas de Nuevo León.</p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded shadow">
+                    <h3 class="text-xl font-bold text-red-800 mb-4">Prácticas Profesionales</h3>
+                    <p class="text-sm text-gray-600 mb-4">Requisito obligatorio para la titulación. Se realizan a partir del 5to semestre.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded shadow">
+                    <h3 class="text-xl font-bold text-red-800 mb-4">Bolsa de Trabajo</h3>
+                    <p class="text-sm text-gray-600 mb-4">Empresas de Escobedo y Monterrey buscan talento.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="noticias" class="page-section">
+            <h2 class="text-3xl font-bold text-red-900 mb-6 border-b-2 border-red-200 pb-2">Noticias Institucionales</h2>
+            <div class="grid gap-8">
+                <article class="bg-white rounded-lg shadow overflow-hidden flex flex-col md:flex-row border-l-8 border-red-800">
+                    <div class="md:w-1/3 bg-gray-200 flex items-center justify-center h-48 md:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Danza Folclórica Mexicana" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 md:w-2/3">
+                        <span class="text-xs font-bold text-red-600 uppercase tracking-wide">Cultura y Arte</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">¡Orgullo CBTIS 258! Alumnos ganan etapa estatal del ENAC</h3>
+                        <p class="text-gray-600 text-sm mb-4">Nuestro talentoso grupo de danza folclórica obtuvo el Primer Lugar en el Encuentro Nacional de Arte y Cultura (ENAC) fase estatal. Representarán a Nuevo León en la etapa nacional. ¡Felicidades por poner en alto el nombre del plantel!</p>
+                        <a href="#" class="text-red-700 font-bold text-sm hover:underline">Leer nota completa →</a>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-lg shadow overflow-hidden flex flex-col md:flex-row border-l-8 border-yellow-500">
+                    <div class="md:w-1/3 bg-gray-200 flex items-center justify-center h-48 md:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Prototipos" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 md:w-2/3">
+                        <span class="text-xs font-bold text-red-600 uppercase tracking-wide">Académico / Tecnológico</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Exitoso Concurso de Prototipos de 5to Semestre</h3>
+                        <p class="text-gray-600 text-sm mb-4">El concurso fue de Prototipos y Emprendimientos, participando todas las especialidades de 5to semestre, excepto Inteligencia Artificial y Ciberseguridad por ser de reciente creación. Se presentaron soluciones creativas para problemáticas locales.</p>
+                        <a href="#" class="text-red-700 font-bold text-sm hover:underline">Leer nota completa →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto" class="page-section">
+            <h2 class="text-3xl font-bold text-red-900 mb-6 border-b-2 border-red-200 pb-2">Contacto</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-red-900 text-white p-8 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-6">CBTIS 258 "Mariano Escobedo"</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i data-lucide="map-pin" class="mr-4 mt-1"></i>
+                            <p>Calle Plinio Ordoñez s/n, Col. Plinio Ordoñez, C.P. 66050, Gral. Escobedo, Nuevo León.</p>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="phone" class="mr-4"></i>
+                            <p>81-8397-1666</p>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="mail" class="mr-4"></i>
+                            <p>contacto@cbtis258.edu.mx</p>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="clock" class="mr-4"></i>
+                            <p>Lunes a Viernes: 7:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-8 border-t border-red-700">
+                        <h4 class="font-bold mb-2">Ubicación</h4>
+                        <div class="bg-gray-300 w-full h-48 rounded flex items-center justify-center text-gray-600 overflow-hidden relative">
+                             <img src="https://www.google.com/maps/vt/data=lybay_S_y5vR5vZ5vX5vW5vV" class="absolute w-full h-full object-cover opacity-50" alt="Mapa">
+                             <span class="relative font-bold z-10">[Mapa Google Maps: Plinio Ordoñez]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Envíanos un mensaje</h3>
+                    <form onsubmit="event.preventDefault(); alert('Mensaje simulado enviado correctamente a la administración del CBTIS 258');">
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Nombre Completo</label>
+                            <input type="text" class="w-full border p-2 rounded focus:outline-none focus:border-red-700" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Correo Electrónico</label>
+                            <input type="email" class="w-full border p-2 rounded focus:outline-none focus:border-red-700" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Mensaje</label>
+                            <textarea class="w-full border p-2 rounded h-32 focus:outline-none focus:border-red-700" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-red-800 text-white font-bold py-3 rounded hover:bg-red-900 transition">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-300 py-8 mt-auto">
+        <div class="container mx-auto px-4 grid md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase">CBTIS 258</h4>
+                <p class="mb-4">Comprometidos con la educación tecnológica en Nuevo León.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-white"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="hover:text-white"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase">Enlaces</h4>
+                <ul class="space-y-2">
+                    <li><a href="https://www.dgeti.sems.gob.mx/" target="_blank" class="hover:text-white">DGETI</a></li>
+                    <li><a href="#" class="hover:text-white">Buzón Escolar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase">Legal</h4>
+                <p>&copy; 2024 CBTIS 258. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function navigateTo(sectionId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
